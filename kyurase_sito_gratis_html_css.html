@@ -1,0 +1,145 @@
+<!-- Pacchetto base HTML/CSS per Netlify: homepage + 3 build + form prenotazione -->
+
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyurase Forge - Prenota la tua build</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Forgiamo il tuo PC. Su misura. Senza compromessi.</h1>
+        <p>Prenota la tua build personalizzata. Nessun pagamento ora.</p>
+        <a href="form.html" class="btn">Prenota la tua build</a>
+    </header>
+
+    <section id="builds">
+        <h2>Build Predefinite</h2>
+        <div class="build-card">
+            <h3>Shadow Pulse</h3>
+            <p>Frame fluidi, latenza bassa e cablaggio impeccabile. Perfetta per competitive.</p>
+            <a href="form.html" class="btn">Prenota</a>
+        </div>
+        <div class="build-card">
+            <h3>Spectral Core</h3>
+            <p>Ottimizzata per streaming e content creation, testata e pronta.</p>
+            <a href="form.html" class="btn">Prenota</a>
+        </div>
+        <div class="build-card">
+            <h3>Night Vanguard</h3>
+            <p>Compatta, silenziosa e potente. Perfetta per case piccoli senza compromessi.</p>
+            <a href="form.html" class="btn">Prenota</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Kyurase Forge | Prenotazione gratuita. Nessun pagamento richiesto ora.</p>
+    </footer>
+</body>
+</html>
+
+<!-- form.html -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenota la tua build - Kyurase Forge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Prenota la tua build</h1>
+        <p>Compila il form e saremo in contatto con te. Nessun pagamento richiesto.</p>
+    </header>
+
+    <form name="prenotazione" method="POST" data-netlify="true" enctype="multipart/form-data">
+        <input type="hidden" name="form-name" value="prenotazione">
+        <label>Nome e Cognome:<input type="text" name="nome" required></label>
+        <label>Email:<input type="email" name="email" required></label>
+        <label>Telefono:<input type="tel" name="telefono"></label>
+        <label>Città:<input type="text" name="citta"></label>
+        <label>Budget:
+            <select name="budget">
+                <option value="<800">&lt;800€</option>
+                <option value="800-1200">800-1200€</option>
+                <option value="1200-2000">1200-2000€</option>
+                <option value=">2000">&gt;2000€</option>
+            </select>
+        </label>
+        <label>Tipo di build:
+            <select name="tipo">
+                <option value="personalizzata">Personalizzata da zero</option>
+                <option value="modifica">Miglioria build esistente</option>
+                <option value="predefinita">Build predefinita</option>
+            </select>
+        </label>
+        <label>Uso principale:<input type="text" name="uso"></label>
+        <label>Componenti preferiti / note:<textarea name="componenti"></textarea></label>
+        <label>File allegati:<input type="file" name="file"></label>
+        <label><input type="checkbox" name="privacy" required> Ho letto l'informativa sulla privacy e acconsento.</label>
+        <label><input type="checkbox" name="prenotazione" required> Confermo che è una prenotazione, non un ordine.</label>
+        <button type="submit">Invia prenotazione</button>
+    </form>
+
+    <footer>
+        <p>&copy; 2025 Kyurase Forge</p>
+    </footer>
+</body>
+</html>
+
+<!-- style.css -->
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #111;
+    color: #eee;
+    margin: 0;
+    padding: 0;
+}
+header, footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #1a1a1a;
+}
+h1, h2, h3 {
+    color: #00ffff;
+}
+a.btn {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    margin: 0.5rem;
+    background-color: #00ffff;
+    color: #111;
+    text-decoration: none;
+    border-radius: 5px;
+}
+.build-card {
+    background-color: #222;
+    margin: 1rem;
+    padding: 1rem;
+    border-radius: 5px;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    margin: 2rem auto;
+}
+form label {
+    margin: 0.5rem 0;
+}
+form input, form select, form textarea, form button {
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border-radius: 3px;
+    border: none;
+}
+form button {
+    background-color: #00ffff;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+}
