@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenota la tua build - Kyurase Forge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Prenota la tua build</h1>
+        <p>Nessun pagamento ora. Ti contatterò dopo la richiesta.</p>
+    </header>
+
+    <form name="prenotazione" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="prenotazione">
+
+        <label>Nome e Cognome:
+            <input type="text" name="nome" required>
+        </label>
+
+        <label>Email:
+            <input type="email" name="email" required>
+        </label>
+
+        <label>Telefono:
+            <input type="tel" name="telefono">
+        </label>
+
+        <label>Città:
+            <input type="text" name="citta">
+        </label>
+
+        <label>Budget:
+            <select name="budget">
+                <option value="<800">&lt;800€</option>
+                <option value="800-1200">800-1200€</option>
+                <option value="1200-2000">1200-2000€</option>
+                <option value=">2000">&gt;2000€</option>
+            </select>
+        </label>
+
+        <label>Descrivi la tua build ideale:
+            <textarea name="componenti"></textarea>
+        </label>
+
+        <button type="submit">Invia prenotazione</button>
+    </form>
+
+    <footer>
+        <p>&copy; 2025 Kyurase Forge</p>
+    </footer>
+</body>
+</html>
